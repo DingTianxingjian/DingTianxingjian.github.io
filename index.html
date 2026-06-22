@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Tianxingjian Ding — Ph.D. Student in Computer Science at the University of Central Florida. Research in medical AI, computer vision, foundation models, and medical world models." />
+  <meta name="keywords" content="Tianxingjian Ding, UCF, Computer Vision, Medical AI, Medical Imaging, World Models, Foundation Models" />
+  <title>Tianxingjian Ding</title>
+
+  <style>
+    :root {
+      --bg: #20232d;
+      --bg-2: #252936;
+      --panel: #2a2f3d;
+      --text: #f3f5f7;
+      --muted: #aab2c0;
+      --subtle: #7f8999;
+      --line: rgba(255,255,255,0.09);
+      --line-strong: rgba(255,255,255,0.15);
+      --accent: #b8d8ff;
+      --accent-2: #f5c542;
+      --link: #b8d8ff;
+      --max: 1080px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 25% 18%, rgba(184, 216, 255, 0.08), transparent 26%),
+        radial-gradient(circle at 82% 5%, rgba(245, 197, 66, 0.06), transparent 24%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(32, 35, 45, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 14px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line-strong);
+      color: var(--accent-2);
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      background: rgba(255,255,255,0.03);
+    }
+
+    .brand-name {
+      font-size: 17px;
+      font-weight: 750;
+      letter-spacing: 0.1px;
+      white-space: nowrap;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .nav a {
+      color: #e7ebf1;
+      opacity: 0.86;
+    }
+
+    .nav a:hover {
+      opacity: 1;
+      text-decoration: none;
+      color: var(--accent);
+    }
+
+    .page {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 82px 26px 68px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 70px;
+      align-items: center;
+      min-height: 390px;
+    }
+
+    .profile {
+      text-align: center;
+    }
+
+    .avatar {
+      width: 184px;
+      height: 184px;
+      margin: 0 auto 24px;
+      border-radius: 50%;
+      border: 1px solid var(--line-strong);
+      background:
+        radial-gradient(circle at 32% 25%, rgba(255,255,255,0.18), transparent 18%),
+        linear-gradient(135deg, #151820, #303746);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 0 8px rgba(255,255,255,0.025);
+    }
+
+    .avatar-inner {
+      width: 162px;
+      height: 162px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,0.11);
+      background:
+        linear-gradient(145deg, rgba(184,216,255,0.14), rgba(245,197,66,0.08)),
+        #222735;
+    }
+
+    .avatar-initials {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 56px;
+      letter-spacing: -2px;
+      color: #ffffff;
+    }
+
+    .avatar-photo {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+    }
+
+    .name {
+      margin: 0 0 2px;
+      font-size: 18px;
+      font-weight: 650;
+      letter-spacing: 0.2px;
+    }
+
+    .name-cn {
+      margin: 0 0 13px;
+      color: #dce6f4;
+      font-size: 22px;
+      letter-spacing: 9px;
+      padding-left: 9px;
+      font-family: "Noto Serif SC", "Songti SC", serif;
+    }
+
+    .title {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .school {
+      color: var(--accent);
+      margin-top: 3px;
+    }
+
+    .social {
+      margin-top: 21px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .social a {
+      min-width: 34px;
+      height: 32px;
+      padding: 0 8px;
+      display: inline-grid;
+      place-items: center;
+      color: var(--accent);
+      border: 1px solid transparent;
+      font-size: 13px;
+      font-weight: 750;
+      letter-spacing: 0.1px;
+    }
+
+    .social a:hover {
+      border-color: var(--line-strong);
+      background: rgba(255,255,255,0.03);
+      text-decoration: none;
+    }
+
+    .bio h1 {
+      margin: 0 0 16px;
+      font-size: 34px;
+      line-height: 1.15;
+      font-weight: 500;
+      letter-spacing: -0.8px;
+    }
+
+    .bio p {
+      margin: 0 0 18px;
+      max-width: 690px;
+      color: #f4f6fa;
+      text-align: justify;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 52px;
+      margin-top: 30px;
+    }
+
+    .mini-title {
+      margin: 0 0 10px;
+      font-size: 21px;
+      line-height: 1.2;
+      font-weight: 750;
+      letter-spacing: -0.2px;
+    }
+
+    .interest-list,
+    .education-mini-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .interest-list li {
+      margin: 5px 0;
+      color: #f0f3f8;
+      line-height: 1.5;
+    }
+
+    .interest-list li::before {
+      content: "▮";
+      color: var(--accent);
+      margin-right: 8px;
+      font-size: 11px;
+      vertical-align: 1px;
+    }
+
+    .education-mini-list li {
+      position: relative;
+      padding-left: 28px;
+      margin: 0 0 15px;
+      color: #f0f3f8;
+    }
+
+    .education-mini-list li::before {
+      content: "▰";
+      position: absolute;
+      left: 0;
+      top: 1px;
+      color: var(--accent);
+      font-size: 15px;
+    }
+
+    .edu-degree {
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .edu-school {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .content {
+      margin-top: 76px;
+      display: grid;
+      gap: 46px;
+    }
+
+    section {
+      border-top: 1px solid var(--line);
+      padding-top: 26px;
+    }
+
+    section h2 {
+      margin: 0 0 18px;
+      font-size: 25px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+    }
+
+    .news {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .news li {
+      display: grid;
+      grid-template-columns: 105px minmax(0, 1fr);
+      gap: 22px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .date {
+      color: var(--subtle);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .news span:last-child {
+      color: #eef1f6;
+    }
+
+    .pub-list {
+      display: grid;
+      gap: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .pub {
+      display: grid;
+      grid-template-columns: 158px minmax(0, 1fr);
+      gap: 22px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .thumb {
+      width: 158px;
+      height: 98px;
+      border: 1px solid var(--line-strong);
+      background: rgba(255,255,255,0.03);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .thumb svg,
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .thumb img {
+      object-fit: cover;
+      background: #ffffff;
+    }
+
+    .thumb img.contain {
+      object-fit: contain;
+      padding: 10px;
+    }
+
+    .thumb-fallback::after {
+      content: "Figure";
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .pub-title {
+      font-size: 17px;
+      font-weight: 720;
+      line-height: 1.38;
+      margin: -2px 0 5px;
+      color: #ffffff;
+    }
+
+    .authors {
+      color: var(--muted);
+      font-size: 13.5px;
+      margin-bottom: 4px;
+    }
+
+    .authors strong {
+      color: #ffffff;
+      font-weight: 750;
+    }
+
+    .venue {
+      color: #e1e6ee;
+      font-size: 13.5px;
+      margin-bottom: 8px;
+    }
+
+    .links {
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .links a {
+      margin-right: 14px;
+    }
+
+    .education-full {
+      display: grid;
+      gap: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .education-row {
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr);
+      gap: 28px;
+      align-items: center;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .edu-logo {
+      width: 96px;
+      height: 96px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,0.96);
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+
+    .edu-logo img {
+      max-width: 82px;
+      max-height: 82px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .edu-logo-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      place-items: center;
+      color: #111827;
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .edu-school-full {
+      margin: 0 0 4px;
+      color: var(--accent);
+      font-size: 20px;
+      font-weight: 720;
+      letter-spacing: -0.2px;
+    }
+
+    .edu-degree-full {
+      margin: 0 0 2px;
+      color: #f3f5f7;
+      font-size: 15px;
+    }
+
+    .edu-year-full {
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 650;
+    }
+
+    .footer {
+      margin-top: 58px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--subtle);
+      font-size: 12.5px;
+    }
+
+    @media (max-width: 880px) {
+      .topbar-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .nav {
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+
+      .page {
+        padding: 50px 22px 54px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 38px;
+        min-height: auto;
+      }
+
+      .bio p {
+        text-align: left;
+      }
+
+      .split {
+        grid-template-columns: 1fr;
+        gap: 26px;
+      }
+
+      .content {
+        margin-top: 52px;
+      }
+
+      .pub {
+        grid-template-columns: 1fr;
+      }
+
+      .news li {
+        grid-template-columns: 90px 1fr;
+        gap: 14px;
+      }
+
+      .education-row {
+        grid-template-columns: 78px 1fr;
+        gap: 18px;
+      }
+
+      .edu-logo {
+        width: 78px;
+        height: 78px;
+      }
+
+      .edu-logo img {
+        max-width: 66px;
+        max-height: 66px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .brand-name {
+        font-size: 16px;
+      }
+
+      .nav {
+        font-size: 12px;
+      }
+
+      .avatar {
+        width: 158px;
+        height: 158px;
+      }
+
+      .avatar-inner {
+        width: 138px;
+        height: 138px;
+      }
+
+      .avatar-initials {
+        font-size: 48px;
+      }
+
+      .bio h1 {
+        font-size: 29px;
+      }
+
+      .news li {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">TD</div>
+        <div class="brand-name">Academic</div>
+      </div>
+
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#news">News</a>
+        <a href="#education">Education</a>
+        <a href="#publications">Publications</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page" id="home">
+    <section class="hero" aria-label="Biography">
+      <aside class="profile">
+        <div class="avatar" aria-label="Profile photo">
+          <div class="avatar-inner">
+            <img class="avatar-photo" src="assets/profile/tianxingjian-ding-headshot.png" alt="Tianxingjian Ding profile photo" onerror="this.style.display='none'; this.insertAdjacentHTML('afterend', '<div class=&quot;avatar-initials&quot;>TD</div>');" />
+          </div>
+        </div>
+
+        <h2 class="name">Tianxingjian Ding</h2>
+        <p class="name-cn">丁天行健</p>
+        <p class="title">
+          Ph.D. Student in Computer Science<br />
+          <span class="school">University of Central Florida</span>
+        </p>
+
+        <div class="social" id="contact">
+          <a href="mailto:ti874297@ucf.edu" title="Email">Email</a>
+          <a href="https://scholar.google.com/citations?user=ji42iqcAAAAJ" target="_blank" rel="noreferrer" title="Google Scholar">Scholar</a>
+          <a href="https://github.com/DingTianxingjian" target="_blank" rel="noreferrer" title="GitHub">GitHub</a>
+          <a href="https://ai.ucf.edu/people/students/" target="_blank" rel="noreferrer" title="UCF AI Profile">UCF</a>
+          <a href="#" title="CV">CV</a>
+        </div>
+      </aside>
+
+      <div class="bio">
+        <h1>Biography</h1>
+        <p>
+          I am a Ph.D. student in Computer Science at the University of Central Florida, affiliated with the Institute of Artificial Intelligence (IAI). I work under Dr. Yu Tian and Dr. Mubarak Shah on problems in computer vision, with a focus on medical AI and models that connect medical images with clinical decisions.
+        </p>
+        <p>
+          I am interested in building systems that can understand medical images and videos, model how diseases change over time, and support safer decision-making in clinical scenarios.
+        </p>
+
+        <div class="split">
+          <div>
+            <h2 class="mini-title">Interests</h2>
+            <ul class="interest-list">
+              <li>Medical image understanding</li>
+              <li>Medical foundation models</li>
+              <li>Medical world models</li>
+              <li>Vision-language learning</li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="mini-title">Education</h2>
+            <ul class="education-mini-list">
+              <li>
+                <div class="edu-degree">Ph.D. in Computer Science, 2025 - Present</div>
+                <div class="edu-school">University of Central Florida</div>
+              </li>
+              <li>
+                <div class="edu-degree">M.Eng. in Electrical and Computer Engineering, 2023 - 2025</div>
+                <div class="edu-school">University of Illinois Urbana-Champaign</div>
+              </li>
+              <li>
+                <div class="edu-degree">B.Eng. in Electronic Science and Technology, 2020 - 2024</div>
+                <div class="edu-school">Zhejiang University</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="content">
+      <section id="news">
+        <h2>News</h2>
+        <ul class="news">
+          <li><span class="date">Jun 2026</span><span>CLARITY is accepted to ECCV 2026.</span></li>
+          <li><span class="date">Jun 2026</span><span>CoMET-Bench is released on arXiv for conditional multi-event temporal grounding in long-form video.</span></li>
+          <li><span class="date">Jan 2026</span><span>Medical SAM3 is released on arXiv for universal prompt-driven medical image segmentation.</span></li>
+          <li><span class="date">Fall 2025</span><span>I started my Ph.D. study in Computer Science at the University of Central Florida.</span></li>
+        </ul>
+      </section>
+
+      <section id="education">
+        <h2>Education</h2>
+        <div class="education-full">
+          <div class="education-row">
+            <div class="edu-logo">
+              <img src="assets/logos/ucf-logo.png" alt="University of Central Florida logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+              <div class="edu-logo-fallback">UCF</div>
+            </div>
+            <div>
+              <h3 class="edu-school-full">University of Central Florida</h3>
+              <p class="edu-degree-full">Ph.D. Student in Computer Science</p>
+              <div class="edu-year-full">Fall 2025 - Present</div>
+            </div>
+          </div>
+
+          <div class="education-row">
+            <div class="edu-logo">
+              <img src="assets/logos/uiuc-block-i.png" alt="University of Illinois Urbana-Champaign Block I logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+              <div class="edu-logo-fallback">UIUC</div>
+            </div>
+            <div>
+              <h3 class="edu-school-full">University of Illinois Urbana-Champaign</h3>
+              <p class="edu-degree-full">M.Eng. in Electrical and Computer Engineering</p>
+              <div class="edu-year-full">2023 - 2025</div>
+            </div>
+          </div>
+
+          <div class="education-row">
+            <div class="edu-logo">
+              <img src="assets/logos/zju-logo.png" alt="Zhejiang University logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+              <div class="edu-logo-fallback">ZJU</div>
+            </div>
+            <div>
+              <h3 class="edu-school-full">Zhejiang University</h3>
+              <p class="edu-degree-full">B.Eng. in Electronic Science and Technology</p>
+              <div class="edu-year-full">2020 - 2024</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="publications">
+        <h2>Publications</h2>
+
+        <div class="pub-list">
+          <article class="pub">
+            <div class="thumb" aria-hidden="true">
+              <img src="assets/publications/clarity-figure-1.png" alt="" onerror="this.style.display='none'; this.parentElement.classList.add('thumb-fallback');" />
+            </div>
+            <div>
+              <div class="pub-title">CLARITY: Medical World Model for Guiding Treatment Decisions by Modeling Context-Aware Disease Trajectories in Latent Space</div>
+              <div class="authors"><strong>Tianxingjian Ding</strong>, Yuanhao Zou, Chen Chen, Mubarak Shah, Yu Tian</div>
+              <div class="venue"><em>ECCV 2026</em></div>
+              <div class="links">
+                <a href="https://arxiv.org/abs/2512.08029" target="_blank" rel="noreferrer">arXiv</a>
+                <a href="https://arxiv.org/pdf/2512.08029" target="_blank" rel="noreferrer">PDF</a>
+                <a href="https://dingtianxingjian.github.io/clarity-project-page/" target="_blank" rel="noreferrer">Project</a>
+                <a href="https://github.com/DingTianxingjian/CLARITY" target="_blank" rel="noreferrer">Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pub">
+            <div class="thumb" aria-hidden="true">
+              <img class="contain" src="assets/publications/medical-sam3-figure-1.png" alt="" onerror="this.style.display='none'; this.parentElement.classList.add('thumb-fallback');" />
+            </div>
+            <div>
+              <div class="pub-title">Medical SAM3: A Foundation Model for Universal Prompt-Driven Medical Image Segmentation</div>
+              <div class="authors">Chongcong Jiang*, <strong>Tianxingjian Ding*</strong>, Chuhan Song*, Jiachen Tu, Ziyang Yan, Yihua Shao, Zhenyi Wang, Yuzhang Shang, Tianyu Han</div>
+              <div class="venue"><em>arXiv preprint</em>, 2026</div>
+              <div class="links">
+                <a href="https://arxiv.org/abs/2601.10880" target="_blank" rel="noreferrer">arXiv</a>
+                <a href="https://arxiv.org/pdf/2601.10880" target="_blank" rel="noreferrer">PDF</a>
+                <a href="https://chongcongjiang.github.io/MedicalSAM3/" target="_blank" rel="noreferrer">Project</a>
+                <a href="https://github.com/AIM-Research-Lab/Medical-SAM3" target="_blank" rel="noreferrer">Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pub">
+            <div class="thumb" aria-hidden="true">
+              <img src="assets/publications/comet-bench-cover.png" alt="" onerror="this.style.display='none'; this.parentElement.classList.add('thumb-fallback');" />
+            </div>
+            <div>
+              <div class="pub-title">Conditional Multi-Event Temporal Grounding in Long-Form Video</div>
+              <div class="authors">Yuanhao Zou, Arthad Kulkarni, Lucas Toñanez, Lincoln Spencer, Guangyu Sun, <strong>Tianxingjian Ding</strong>, Andong Deng, Yi Li, Shuangjun Liu, Yuan Li, Dashan Gao, Ning Bi, Taotao Jing, Shuai Zhang, Chen Chen</div>
+              <div class="venue"><em>arXiv preprint</em>, 2026</div>
+              <div class="links">
+                <a href="https://arxiv.org/abs/2606.15320" target="_blank" rel="noreferrer">arXiv</a>
+                <a href="https://arxiv.org/pdf/2606.15320" target="_blank" rel="noreferrer">PDF</a>
+                <a href="https://huggingface.co/datasets/CoMET-Bench/CoMET-Bench" target="_blank" rel="noreferrer">Dataset</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      Last updated: June 2026.
+    </footer>
+  </main>
+</body>
+</html>
