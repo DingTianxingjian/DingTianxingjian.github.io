@@ -15,6 +15,7 @@ This is the final local-assets version of the dark academic homepage.
   - `assets/publications/clarity-figure-1.png`
   - `assets/publications/medical-sam3-figure-1.png`
   - `assets/publications/comet-bench-cover.png`
+  - `assets/publications/reprior-figure-1.png`
 
 All image tags in `index.html` now point to local files under `assets/`.
 

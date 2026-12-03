@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Tianxingjian Ding — Ph.D. Student in Computer Science at the University of Central Florida. Research in medical AI, computer vision, foundation models, and medical world models." />
-  <meta name="keywords" content="Tianxingjian Ding, UCF, Computer Vision, Medical AI, Medical Imaging, World Models, Foundation Models" />
+  <meta name="description" content="Tianxingjian Ding — Ph.D. Student in Computer Science at the University of Central Florida. Research in robot learning, vision-language-action models, world models, and medical AI." />
+  <meta name="keywords" content="Tianxingjian Ding, UCF, Robot Learning, Vision-Language-Action, VLA, Latent Actions, World Models, Medical AI, Computer Vision" />
   <title>Tianxingjian Ding</title>
 
   <style>
@@ -403,6 +403,16 @@
       letter-spacing: 0.4px;
     }
 
+    .thumb-text {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 26px;
+      letter-spacing: 3px;
+      color: var(--accent);
+      background:
+        linear-gradient(145deg, rgba(184,216,255,0.12), rgba(245,197,66,0.07)),
+        #222735;
+    }
+
     .pub-title {
       font-size: 17px;
       font-weight: 720;
@@ -607,7 +617,7 @@
     <div class="topbar-inner">
       <div class="brand">
         <div class="brand-mark">TD</div>
-        <div class="brand-name">Academic</div>
+        <div class="brand-name">Tianxingjian Ding</div>
       </div>
 
       <nav class="nav" aria-label="Main navigation">
@@ -641,27 +651,28 @@
           <a href="https://scholar.google.com/citations?user=ji42iqcAAAAJ" target="_blank" rel="noreferrer" title="Google Scholar">Scholar</a>
           <a href="https://github.com/DingTianxingjian" target="_blank" rel="noreferrer" title="GitHub">GitHub</a>
           <a href="https://ai.ucf.edu/people/students/" target="_blank" rel="noreferrer" title="UCF AI Profile">UCF</a>
-          <a href="#" title="CV">CV</a>
+          <a href="assets/cv/Tianxingjian_Ding_CV.pdf" target="_blank" rel="noreferrer" title="CV">CV</a>
         </div>
       </aside>
 
       <div class="bio">
         <h1>Biography</h1>
         <p>
-          I am a Ph.D. student in Computer Science at the University of Central Florida, affiliated with the Institute of Artificial Intelligence (IAI). I work under Dr. Yu Tian and Dr. Mubarak Shah on problems in computer vision, with a focus on medical AI and models that connect medical images with clinical decisions.
+          I am a Ph.D. student in Computer Science and an ORCGS Doctoral Fellow at the University of Central Florida, affiliated with the Institute of Artificial Intelligence (IAI). I am advised by Dr. Yu Tian and Dr. Mubarak Shah.
         </p>
         <p>
-          I am interested in building systems that can understand medical images and videos, model how diseases change over time, and support safer decision-making in clinical scenarios.
+          My research is on measurement and validation between foundation models and the physical world: latent actions for vision-language-action (VLA) models, world models, and real-robot evaluation. I also work on medical AI, including medical world models for treatment planning and foundation models for medical image segmentation.
         </p>
 
         <div class="split">
           <div>
             <h2 class="mini-title">Interests</h2>
             <ul class="interest-list">
-              <li>Medical image understanding</li>
-              <li>Medical foundation models</li>
-              <li>Medical world models</li>
-              <li>Vision-language learning</li>
+              <li>Robot learning</li>
+              <li>Vision-language-action models</li>
+              <li>Robot evaluation</li>
+              <li>World models</li>
+              <li>Medical AI</li>
             </ul>
           </div>
 
@@ -690,6 +701,9 @@
       <section id="news">
         <h2>News</h2>
         <ul class="news">
+          <li><span class="date">Oct 2026</span><span>RePrior is released on arXiv for sparse-view CBCT reconstruction.</span></li>
+          <li><span class="date">Oct 2026</span><span>TERRA is released on arXiv for latent actions in vision-language-action models.</span></li>
+          <li><span class="date">Sep 2026</span><span>CoMET-Bench is accepted to the NeurIPS 2026 Datasets &amp; Benchmarks Track.</span></li>
           <li><span class="date">Jun 2026</span><span>CLARITY is accepted to ECCV 2026.</span></li>
           <li><span class="date">Jun 2026</span><span>CoMET-Bench is released on arXiv for conditional multi-event temporal grounding in long-form video.</span></li>
           <li><span class="date">Jan 2026</span><span>Medical SAM3 is released on arXiv for universal prompt-driven medical image segmentation.</span></li>
@@ -707,7 +721,7 @@
             </div>
             <div>
               <h3 class="edu-school-full">University of Central Florida</h3>
-              <p class="edu-degree-full">Ph.D. Student in Computer Science</p>
+              <p class="edu-degree-full">Ph.D. Student in Computer Science, ORCGS Doctoral Fellow</p>
               <div class="edu-year-full">Fall 2025 - Present</div>
             </div>
           </div>
@@ -743,11 +757,39 @@
 
         <div class="pub-list">
           <article class="pub">
+            <div class="thumb thumb-text" aria-hidden="true">TERRA</div>
+            <div>
+              <div class="pub-title">TERRA: Learning Transportable Latent Actions through Temporal Effect Representation and Relational Alignment</div>
+              <div class="authors"><strong>Tianxingjian Ding</strong>, Mubarak Shah, Yu Tian</div>
+              <div class="venue"><em>arXiv preprint</em>, 2026</div>
+              <div class="links">
+                <a href="https://arxiv.org/abs/2610.09509" target="_blank" rel="noreferrer">arXiv</a>
+                <a href="https://arxiv.org/pdf/2610.09509" target="_blank" rel="noreferrer">PDF</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pub">
+            <div class="thumb" aria-hidden="true">
+              <img class="contain" src="assets/publications/reprior-figure-1.png" alt="" onerror="this.style.display='none'; this.parentElement.classList.add('thumb-fallback');" />
+            </div>
+            <div>
+              <div class="pub-title">RePrior: Measurement-Reconciled Prior Correction for Sparse-View CBCT Reconstruction</div>
+              <div class="authors">Mengrui Yin, <strong>Tianxingjian Ding</strong>, Wufan Zhao, Ziyang Yan, Yu Tian</div>
+              <div class="venue"><em>arXiv preprint</em>, 2026</div>
+              <div class="links">
+                <a href="https://arxiv.org/abs/2610.14102" target="_blank" rel="noreferrer">arXiv</a>
+                <a href="https://arxiv.org/pdf/2610.14102" target="_blank" rel="noreferrer">PDF</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pub">
             <div class="thumb" aria-hidden="true">
               <img src="assets/publications/clarity-figure-1.png" alt="" onerror="this.style.display='none'; this.parentElement.classList.add('thumb-fallback');" />
             </div>
             <div>
-              <div class="pub-title">CLARITY: Medical World Model for Guiding Treatment Decisions by Modeling Context-Aware Disease Trajectories in Latent Space</div>
+              <div class="pub-title">CLARITY: Medical World Model for Guiding Treatment Decisions by Simulating Context-Aware Disease Trajectories</div>
               <div class="authors"><strong>Tianxingjian Ding</strong>, Yuanhao Zou, Chen Chen, Mubarak Shah, Yu Tian</div>
               <div class="venue"><em>ECCV 2026</em></div>
               <div class="links">
@@ -765,7 +807,7 @@
             </div>
             <div>
               <div class="pub-title">Medical SAM3: A Foundation Model for Universal Prompt-Driven Medical Image Segmentation</div>
-              <div class="authors">Chongcong Jiang*, <strong>Tianxingjian Ding*</strong>, Chuhan Song*, Jiachen Tu, Ziyang Yan, Yihua Shao, Zhenyi Wang, Yuzhang Shang, Tianyu Han</div>
+              <div class="authors">Chongcong Jiang*, <strong>Tianxingjian Ding*</strong>, Chuhan Song*, Jiachen Tu, Ziyang Yan, Yihua Shao, Zhenyi Wang, Yuzhang Shang, Tianyu Han, Yu Tian</div>
               <div class="venue"><em>arXiv preprint</em>, 2026</div>
               <div class="links">
                 <a href="https://arxiv.org/abs/2601.10880" target="_blank" rel="noreferrer">arXiv</a>
@@ -783,7 +825,7 @@
             <div>
               <div class="pub-title">Conditional Multi-Event Temporal Grounding in Long-Form Video</div>
               <div class="authors">Yuanhao Zou, Arthad Kulkarni, Lucas Toñanez, Lincoln Spencer, Guangyu Sun, <strong>Tianxingjian Ding</strong>, Andong Deng, Yi Li, Shuangjun Liu, Yuan Li, Dashan Gao, Ning Bi, Taotao Jing, Shuai Zhang, Chen Chen</div>
-              <div class="venue"><em>arXiv preprint</em>, 2026</div>
+              <div class="venue"><em>NeurIPS 2026</em>, Datasets &amp; Benchmarks Track</div>
               <div class="links">
                 <a href="https://arxiv.org/abs/2606.15320" target="_blank" rel="noreferrer">arXiv</a>
                 <a href="https://arxiv.org/pdf/2606.15320" target="_blank" rel="noreferrer">PDF</a>
@@ -796,7 +838,7 @@
     </div>
 
     <footer class="footer">
-      Last updated: June 2026.
+      Last updated: December 2026.
     </footer>
   </main>
 </body>
